@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14251f">
+<meta name="description" content="Guitar Buddy — your acoustic guitar practice companion.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Guitar Buddy</title>
+<style>
+:root{--bg:#0e1714;--panel:#17231e;--panel2:#203129;--line:#30443a;--text:#f2f7f3;--muted:#a9b9af;--green:#8de0b1;--green2:#1b9b65;--danger:#ff9b91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#14251fee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:#254d3d;display:grid;place-items:center;color:var(--green);font-size:23px}
+.tag{font-size:11px;color:var(--green);border:1px solid #426a55;border-radius:99px;padding:3px 9px}
+main{max-width:1080px;margin:auto;padding:20px 16px 100px}
+.hero{background:linear-gradient(125deg,#1c3c2e,#17251f 65%);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px}
+.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.12;margin:0 0 8px}.muted{color:var(--muted)}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{background:#ffffff0d;border:1px solid #ffffff14;border-radius:12px;padding:9px 13px;min-width:100px}.stat b{display:block;font-size:20px;color:var(--green)}
+nav{display:flex;gap:7px;overflow:auto;padding:5px 0 14px;position:sticky;top:62px;z-index:4;background:var(--bg)}
+nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 13px;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--green2);border-color:var(--green2);color:white}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:10px 0}
+h2{font-size:22px;margin:0 0 5px}h3{font-size:17px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.space{justify-content:space-between}
+input,select,textarea{background:#0d1712;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;min-width:0}
+textarea{min-height:85px;resize:vertical}.field{flex:1;min-width:145px}.small{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{background:#22352b;border:1px solid #3c5a48;border-radius:9px;padding:7px 12px;color:var(--green)}
+.chip.selected{background:var(--green2);color:white}
+.chord-big{font-size:38px;color:var(--green);font-weight:800}.mono{font-family:ui-monospace,SFMono-Regular,monospace;letter-spacing:2px}
+.diagram{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:340px;margin:12px auto}
+.string{height:135px;position:relative;border-left:2px solid #b4c7bb;background:repeating-linear-gradient(to bottom,transparent 0 26px,#71877a 27px 28px)}
+.string:first-child{border-left:4px solid #d8e3dc}
+.dot{position:absolute;left:50%;transform:translate(-50%,-50%);width:21px;height:21px;border-radius:50%;background:var(--green2);border:2px solid white}
+.string span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted)}
+.song{padding:13px;border:1px solid var(--line);border-radius:13px;background:#132019}
+.song p{margin:5px 0;color:var(--muted);font-size:13px}
+pre.tab{white-space:pre;overflow:auto;background:#0b130f;border:1px solid var(--line);border-radius:12px;padding:14px;color:#b6edca;font:13px/1.7 ui-monospace,monospace}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.hidden{display:none!important}.notice{border-left:3px solid var(--green2);padding:9px 12px;background:#1c3026;color:#cfe7d7;border-radius:7px;font-size:13px}
+@media(max-width:600px){main{padding:14px 12px 90px}.hero{padding:18px}nav{top:61px}header{padding:10px 13px}.tag{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">♬</div><div>Guitar Buddy<div class="small">ACOUSTIC GUITAR STUDIO</div></div></div><span class="tag">PWA · INTERMEDIATE</span></header>
+<main>
+<section class="hero"><h1>Your songs.<br><span style="color:var(--green)">Your guitar journey.</span></h1><div class="muted">Search songs, study chords and tabs, and practice at your own pace.</div><div class="stats"><div class="stat"><b id="songCount">3</b><span class="small">Saved songs</span></div><div class="stat"><b>8</b><span class="small">Chord shapes</span></div><div class="stat"><b id="favCount">0</b><span class="small">Favorites</span></div></div></section>
+<nav id="nav">
+<button class="active" data-tab="search">⌕ Song Search</button><button data-tab="library">♫ My Library</button><button data-tab="chords">♧ Chords</button><button data-tab="tuner">◉ Tuner</button><button data-tab="practice">↗ Practice</button>
+</nav>
+<section id="search" class="view">
+<div class="panel"><h2>Find a song</h2><p class="muted">Search online song charts, then save your own chord or tab arrangement here.</p>
+<div class="row"><div class="field"><input id="query" placeholder="Song title or artist (e.g. Wonderwall)"></div><button class="btn primary" id="webSearch">Search online</button></div>
+<div class="row" style="margin-top:9px"><button class="btn" id="googleSearch">Google</button><button class="btn" id="ultimateSearch">Ultimate Guitar</button><button class="btn" id="youtubeSearch">YouTube audio</button></div>
+<p class="small">Online search opens the selected service in a new tab. Guitar Buddy does not scrape or reproduce copyrighted song databases.</p></div>
+<div class="panel"><div class="row space"><h2>Add arrangement</h2><span class="tag">PERSONAL</span></div>
+<div class="grid"><div><label class="small">Song title</label><input id="newTitle" placeholder="Song title"></div><div><label class="small">Artist</label><input id="newArtist" placeholder="Artist"></div><div><label class="small">Key</label><select id="newKey"><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B</option><option>Am</option><option>Em</option><option>Dm</option></select></div><div><label class="small">Capo fret</label><select id="newCapo"><option value="0">No capo</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div></div>
+<label class="small">Chords / progression</label><input id="newChords" placeholder="G - D - Em - C">
+<label class="small">Strumming pattern</label><input id="newStrum" placeholder="D - D U - U D U">
+<label class="small">Fingerstyle / solo tabs (paste your own tab)</label><textarea id="newTabs" placeholder="e|----------------&#10;B|----------------&#10;G|----------------&#10;D|----------------&#10;A|----------------&#10;E|----------------"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn primary" id="saveSong">Save to my library</button><span class="small" id="saveMsg"></span></div></div>
+</section>
+<section id="library" class="view hidden"><div class="panel"><div class="row space"><div><h2>My Song Library</h2><div class="muted small">Saved locally on this device/browser.</div></div><input id="filter" style="max-width:190px" placeholder="Filter songs"></div><div id="songList" class="grid" style="margin-top:13px"></div></div></section>
+<section id="chords" class="view hidden"><div class="panel"><h2>Chord library</h2><p class="muted">Select a chord to see the fingering and play its notes.</p><div class="chips" id="chordButtons"></div><div class="row space"><div><div class="chord-big" id="chordName">G</div><div class="muted small" id="chordInfo">G major · 320003</div></div><button class="btn primary" id="playChord">▶ Play chord</button></div><div class="diagram" id="diagram"></div><div class="small">Strings shown from low E to high E. X = mute · 0 = open · number = fret.</div></div></section>
+<section id="tuner" class="view hidden"><div class="panel"><h2>Standard guitar tuner</h2><p class="muted">Allow microphone access to detect the pitch of each open string. Use headphones off and pluck one string at a time.</p><div class="row"><button class="btn primary" id="startTuner">Start microphone tuner</button><button class="btn" id="stopTuner">Stop</button></div><div class="panel" style="text-align:center;background:#0e1913"><div class="small" id="tunerStatus">Microphone not started</div><div style="font-size:54px;font-weight:800;color:var(--green)" id="detected">--</div><div id="hz" class="muted">-- Hz</div><div style="font-size:20px;margin:8px" id="tuneAdvice">—</div><div class="small" id="targetNote">Target strings: E2 · A2 · D3 · G3 · B3 · E4</div></div><p class="small">Microphone access requires HTTPS (or localhost). Pitch detection is approximate in noisy rooms.</p></div></section>
+<section id="practice" class="view hidden"><div class="panel"><h2>Practice room</h2><div class="grid"><div><h3>Strumming patterns</h3><select id="pattern"><option value="D - D U - U D U">Pop / Ballad · D - D U - U D U</option><option value="D D D D">Downstrokes · D D D D</option><option value="D - U D - U">Waltz · D - U D - U</option><option value="- D - U - D - U">Reggae · offbeat</option></select><label class="small">Tempo: <b id="bpmVal">80</b> BPM</label><input id="bpm" type="range" min="40" max="180" value="80"><div class="row"><button class="btn primary" id="startMetro">▶ Start metronome</button><button class="btn" id="stopMetro">Stop</button></div><div id="beat" style="font-size:35px;color:var(--green);font-weight:800;margin-top:10px">Ready</div></div><div><h3>Audio note player</h3><p class="small">Play standard guitar notes to hear pitch references.</p><div class="chips" id="noteButtons"></div><button class="btn" id="playScale">▶ Play E minor scale</button></div></div></div>
+<div class="panel"><h2>Tab reader</h2><p class="muted">Open a saved song from My Library to view its fingerstyle or solo tab. You can also paste your own tabs when adding a song.</p><pre class="tab">e|----------------|
+B|----------------|
+G|----------------|
+D|----------------|
+A|----------------|
+E|----------------|</pre><p class="small">Tab numbers indicate frets; read from left to right. 0 = open string.</p></div></section>
+<footer>Guitar Buddy · Personal acoustic guitar practice companion<br>Song arrangements you add are stored in this browser on this device.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const chordData={
+ G:{shape:'320003',f:[3,2,0,0,0,3],name:'G major'},C:{shape:'x32010',f:[-1,3,2,0,1,0],name:'C major'},D:{shape:'xx0232',f:[-1,-1,0,2,3,2],name:'D major'},Em:{shape:'022000',f:[0,2,2,0,0,0],name:'E minor'},Am:{shape:'x02210',f:[-1,0,2,2,1,0],name:'A minor'},A:{shape:'x02220',f:[-1,0,2,2,2,0],name:'A major'},E:{shape:'022100',f:[0,2,2,1,0,0],name:'E major'},F:{shape:'133211',f:[1,3,3,2,1,1],name:'F major'}
+};
+let songs=[
+{id:1,title:'Acoustic Practice',artist:'Guitar Buddy',key:'G',capo:0,chords:'G - D - Em - C',strum:'D - D U - U D U',tabs:'e|--3-----2-----0-----0--\\nB|--0-----3-----0-----1--\\nG|--0-----2-----0-----0--\\nD|--0-----0-----2-----2--\\nA|--2-----------2-----3--\\nE|--3-------------------',favorite:false},
+{id:2,title:'Minor Mood',artist:'Practice Arrangement',key:'Em',capo:0,chords:'Em - C - G - D',strum:'D - D U - U D U',tabs:'e|----------------0-2-3-|\\nB|----------0-1-3-------|\\nG|----0-2---------------|\\nD|--2-------------------|\\nA|----------------------|\\nE|0---------------------',favorite:false},
+{id:3,title:'Campfire Progression',artist:'Practice Arrangement',key:'G',capo:2,chords:'G - C - D - G',strum:'D D D D',tabs:'e|--3-----0-----2-----3--|\\nB|--0-----1-----3-----0--|\\nG|--0-----0-----2-----0--|\\nD|--0-----2-----0-----0--|\\nA|--2-----3-----------2--|\\nE|--3-----------------3--',favorite:false}
+];
+try{const saved=JSON.parse(localStorage.getItem('gb_songs'));if(Array.isArray(saved))songs=saved}catch(e){}
+let currentChord='G', audioCtx=null, metroTimer=null, metroBeat=0, micStream=null, micRAF=null;
+function persist(){localStorage.setItem('gb_songs',JSON.stringify(songs));$('songCount').textContent=songs.length;$('favCount').textContent=songs.filter(s=>s.favorite).length}
+function showTab(tab){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==tab));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='library')renderSongs()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function searchUrl(base){let q=$('query').value.trim();if(!q){$('query').focus();return}window.open(base+encodeURIComponent(q+' guitar chords tabs'),'_blank','noopener')}
+$('webSearch').onclick=()=>searchUrl('https://www.google.com/search?q=');
+$('googleSearch').onclick=()=>searchUrl('https://www.google.com/search?q=');
+$('ultimateSearch').onclick=()=>searchUrl('https://www.google.com/search?q=site%3Aultimate-guitar.com%2Ftabs+');
+$('youtubeSearch').onclick=()=>searchUrl('https://www.youtube.com/results?search_query=');
+$('saveSong').onclick=()=>{let title=$('newTitle').value.trim();if(!title){$('newTitle').focus();return}songs.unshift({id:Date.now(),title,artist:$('newArtist').value.trim()||'Unknown artist',key:$('newKey').value,capo:+$('newCapo').value,chords:$('newChords').value.trim(),strum:$('newStrum').value.trim(),tabs:$('newTabs').value.trim(),favorite:false});persist();$('saveMsg').textContent='Saved!';['newTitle','newArtist','newChords','newStrum','newTabs'].forEach(id=>$(id).value='');renderSongs()};
+function renderSongs(){let q=($('filter').value||'').toLowerCase();$('songList').innerHTML='';songs.filter(s=>(s.title+' '+s.artist).toLowerCase().includes(q)).forEach(s=>{let d=document.createElement('div');d.className='song';d.innerHTML=`<div class="row space"><b></b><button class="btn fav">${s.favorite?'★':'☆'}</button></div><p></p><div class="small"></div><div class="row" style="margin-top:9px"><button class="btn primary open">Open chart</button><button class="btn del">Delete</button></div>`;d.querySelector('b').textContent=s.title;d.querySelector('p').textContent=s.artist;d.querySelector('.small').textContent=`Key ${s.key} · Capo ${s.capo} · ${s.chords||'No chords added'}`;d.querySelector('.fav').onclick=()=>{s.favorite=!s.favorite;persist();renderSongs()};d.querySelector('.open').onclick=()=>openSong(s);d.querySelector('.del').onclick=()=>{if(confirm('Delete this saved arrangement?')){songs=songs.filter(x=>x.id!==s.id);persist();renderSongs()}};$('songList').appendChild(d)})}
+$('filter').oninput=renderSongs;
+function openSong(s){showTab('practice');let p=document.createElement('div');p.className='panel';p.id='openedSong';p.innerHTML='<h2></h2><p class="muted"></p><h3>Chords</h3><div class="chord-big"></div><h3>Strumming</h3><p></p><h3>Fingerstyle / Solo Tabs</h3><pre class="tab"></pre>';p.querySelector('h2').textContent=s.title+' — '+s.artist;p.querySelector('.muted').textContent=`Key ${s.key} · Capo ${s.capo}`;p.querySelector('.chord-big').textContent=s.chords||'No chord progression saved';p.querySelectorAll('p')[1].textContent=s.strum||'No strumming pattern saved';p.querySelector('pre').textContent=s.tabs||'No tabs saved yet.';let old=$('openedSong');if(old)old.remove();$('practice').prepend(p)}
+function renderChords(){ $('chordButtons').innerHTML='';Object.keys(chordData).forEach(k=>{let b=document.createElement('button');b.className='chip'+(k===currentChord?' selected':'');b.textContent=k;b.onclick=()=>{currentChord=k;renderChords()};$('chordButtons').appendChild(b)});let c=chordData[currentChord];$('chordName').textContent=currentChord;$('chordInfo').textContent=c.name+' · '+c.shape;$('diagram').innerHTML='';c.f.forEach((f,i)=>{let col=document.createElement('div');col.className='string';let lab=document.createElement('span');lab.textContent=['E','A','D','G','B','e'][i];col.appendChild(lab);if(f>0){let dot=document.createElement('i');dot.className='dot';dot.style.top=(f*27-12)+'px';col.appendChild(dot)}$('diagram').appendChild(col)})}
+function ctx(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function tone(freq,dur=.65,when=0){let c=ctx(),t=c.currentTime+when;let o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.17,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.02)}
+const noteFreq={E2:82.41,A2:110,D3:146.83,G3:196,B3:246.94,E4:329.63};
+const allNotes=[['E2',82.41],['A2',110],['D3',146.83],['G3',196],['B3',246.94],['E4',329.63]];
+function playChord(){let c=chordData[currentChord],open=[82.41,110,146.83,196,246.94,329.63];c.f.forEach((f,i)=>{if(f>=0){let semis=f;let freq=open[i]*Math.pow(2,semis/12);tone(freq,1.4,i*.035)}})}
+$('playChord').onclick=playChord;renderChords();
+$('noteButtons').innerHTML='';allNotes.forEach(([n,f])=>{let b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>tone(f);$('noteButtons').appendChild(b)});
+$('playScale').onclick=()=>[82.41,98,110,123.47,146.83,164.81,196,220].forEach((f,i)=>tone(f,.38,i*.42));
+$('bpm').oninput=()=> $('bpmVal').textContent=$('bpm').value;
+$('startMetro').onclick=()=>{clearInterval(metroTimer);metroBeat=0;let bpm=+$('bpm').value;metroTimer=setInterval(()=>{metroBeat=metroBeat%4+1;$('beat').textContent=metroBeat;tone(metroBeat===1?1100:750,.07)},60000/bpm)};
+$('stopMetro').onclick=()=>{clearInterval(metroTimer);metroTimer=null;$('beat').textContent='Ready'};
+function autoCorrelate(buf,sr){let SIZE=buf.length,rms=0;for(let i=0;i<SIZE;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/SIZE);if(rms<.012)return -1;let r1=0,r2=SIZE-1,th=.2;for(let i=0;i<SIZE/2;i++)if(Math.abs(buf[i])<th){r1=i;break}for(let i=1;i<SIZE/2;i++)if(Math.abs(buf[SIZE-i])<th){r2=SIZE-i;break}buf=buf.slice(r1,r2);let c=new Array(buf.length).fill(0);for(let i=0;i<buf.length;i++)for(let j=0;j<buf.length-i;j++)c[i]+=buf[j]*buf[j+i];let d=0;while(c[d]>c[d+1])d++;let max=-1,pos=-1;for(let i=d;i<buf.length;i++)if(c[i]>max){max=c[i];pos=i}if(pos<=0)return -1;return sr/pos}
+function pitchName(f){let n=Math.round(69+12*Math.log2(f/440)),names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];return {name:names[(n%12+12)%12]+(Math.floor(n/12)-1),midi:n}}
+$('startTuner').onclick=async()=>{try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});let c=ctx(),src=c.createMediaStreamSource(micStream),an=c.createAnalyser();an.fftSize=4096;src.connect(an);let buf=new Float32Array(an.fftSize);$('tunerStatus').textContent='Listening — pluck one string';function tick(){an.getFloatTimeDomainData(buf);let f=autoCorrelate(buf,c.sampleRate);if(f>0&&f<500){let p=pitchName(f),cents=Math.round(1200*Math.log2(f/(440*Math.pow(2,(p.midi-69)/12))));$('detected').textContent=p.name;$('hz').textContent=f.toFixed(1)+' Hz · '+(cents>0?'+':'')+cents+' cents';$('tuneAdvice').textContent=Math.abs(cents)<5?'✓ In tune':cents<0?'Tune up ↑':'Tune down ↓'}micRAF=requestAnimationFrame(tick)}tick()}catch(e){$('tunerStatus').textContent='Microphone unavailable. Allow access and use HTTPS.'}};
+$('stopTuner').onclick=()=>{if(micRAF)cancelAnimationFrame(micRAF);if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;$('tunerStatus').textContent='Tuner stopped'};
+persist();renderSongs();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

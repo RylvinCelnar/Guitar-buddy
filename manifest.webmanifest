@@ -1,0 +1,17 @@
+{
+  "name": "Guitar Buddy \u2014 Acoustic Guitar Studio",
+  "short_name": "Guitar Buddy",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0e1714",
+  "theme_color": "#14251f",
+  "description": "Your personal acoustic guitar practice companion.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
